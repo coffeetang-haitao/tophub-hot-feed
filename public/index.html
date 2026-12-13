@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日热榜 ‧ 实时榜中榜</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1a1a1a; --bg:#fafafa; --card:#fff; --muted:#666; --line:#e5e5e5; --accent:#c1121f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e8e8e8; --bg:#111; --card:#1a1a1a; --muted:#999; --line:#2a2a2a; --accent:#f26b6b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:2rem 1rem; background:var(--bg); color:var(--fg);
+    font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  main { max-width:640px; margin:0 auto; }
+  h1 { font-size:1.6rem; margin:0 0 .4rem; }
+  p.lead { color:var(--muted); margin:0 0 2rem; font-size:.95rem; }
+  ul { list-style:none; padding:0; margin:0; display:grid; gap:.75rem; }
+  li { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1rem 1.1rem; }
+  li a { color:var(--accent); text-decoration:none; font-weight:600; }
+  li a:hover { text-decoration:underline; }
+  .url { display:block; margin-top:.35rem; color:var(--muted); font-size:.8rem; word-break:break-all;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  footer { margin-top:2rem; color:var(--muted); font-size:.8rem; line-height:1.7; }
+</style>
+</head>
+<body>
+<main>
+  <h1>今日热榜 ‧ 实时榜中榜</h1>
+  <p class="lead">GitHub Actions 定时抓取，静态 RSS。直接把下面任一地址添加到 RSS 阅读器即可。</p>
+  <ul>
+    <li><a href="tophub-hot-1.xml">日榜</a><span class="url">tophub-hot-1.xml</span></li>
+    <li><a href="tophub-hot-7.xml">周榜</a><span class="url">tophub-hot-7.xml</span></li>
+    <li><a href="tophub-hot-30.xml">月榜</a><span class="url">tophub-hot-30.xml</span></li>
+  </ul>
+  <footer>
+    数据来源：<a href="https://tophub.today/hot">tophub.today/hot</a>，每 10 分钟更新一次。<br>
+    条目按榜单排名输出；<code>guid</code> 为话题 ID，同一话题跨期不会重复推送。
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "tophub-hot-feed",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GitHub Actions 定时生成今日热榜「实时榜中榜」静态 RSS",
+  "scripts": {
+    "build": "node generator/build.mjs",
+    "generate": "node generator/generate.mjs",
+    "local": "npm run build && OUT_DIR=out node generator/generate.mjs"
+  },
+  "dependencies": {
+    "hono": "^4.13.26"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
