@@ -1,0 +1,44 @@
+name: keepalive
+
+# GitHub 会在仓库连续 60 天没有任何活动时自动暂停 schedule 触发的 workflow。
+# 这里每月更新一次 .github/keepalive.md，制造一次真实提交，保证 tophub-hot-feed 的
+# 定时抓取不会被停掉。
+
+on:
+  schedule:
+    # 每月 1 日 03:00 UTC（北京时间 11:00）
+    - cron: '0 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: false
+
+jobs:
+  touch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 更新保活标记
+        run: |
+          printf 'last keepalive: %s\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" > .github/keepalive.md
+          cat .github/keepalive.md
+
+      - name: 提交并推送
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .github/keepalive.md
+          if git diff --cached --quiet; then
+            echo '内容无变化，跳过提交'
+            exit 0
+          fi
+          git commit -m "chore: keepalive $(date -u '+%Y-%m')"
+          git push origin main

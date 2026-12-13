@@ -73,7 +73,7 @@ TOPHUB_FIXTURE=./fixture.json OUT_DIR=out node build/run.mjs 1
 | 项目 | 说明 |
 | --- | --- |
 | 时效 | GitHub 的 cron 最小粒度 5 分钟，高负载时实际会延迟几分钟，所以订阅内容通常有 5–20 分钟延迟。榜中榜本身变化不快，够用。 |
-| 定时任务暂停 | 仓库连续 60 天没有任何提交，GitHub 会暂停 schedule。长期挂着请在仓库设置里保持活跃，或改用别的调度。 |
+| 定时任务暂停 | 仓库连续 60 天没有任何活动，GitHub 会自动暂停 schedule。仓库里的 `keepalive` workflow 每月 1 日更新 `.github/keepalive.md` 制造一次提交来防止这件事，一般不用管。 |
 | 单次抓取 | 每个榜期只发一次请求（重试另算），远低于会触发站点安全验证的频率。 |
 | 条目时间 | `pubDate` 用的是接口里的话题时间戳；月榜里会出现较早的话题，这是接口本身的语义。 |
 | 去重 | `guid` 为 `tophub/hot/{话题ID}`，同一话题跨期不会重复推送。 |
@@ -82,6 +82,7 @@ TOPHUB_FIXTURE=./fixture.json OUT_DIR=out node build/run.mjs 1
 
 ```
 .github/workflows/hot.yml      # 定时抓取 + 发布 Pages
+.github/workflows/keepalive.yml # 每月一次提交，避免 schedule 被 GitHub 暂停
 generator/
   build.mjs                    # esbuild 打包
   run.ts                       # 跑单个榜期并写 XML
